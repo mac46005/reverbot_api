@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 data class MvpInfoDto(
     val mvp: String,
     val mvpCount: Long,
-    val mvpRation: Double
+    val mvpRatio: Double
 )
 
 
@@ -15,6 +15,12 @@ fun MvpInfo.toDto(): MvpInfoDto {
     return MvpInfoDto(
         mvp = this.mvp,
         mvpCount = this.mvpCount,
-        mvpRation = this.mvpRation
+        mvpRatio = this.mvpRatio
     )
+}
+
+fun List<MvpInfo>.toDtoList(): List<MvpInfoDto> {
+    return map {
+        it.toDto()
+    }
 }

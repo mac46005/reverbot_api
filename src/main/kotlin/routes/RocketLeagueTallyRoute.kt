@@ -30,6 +30,10 @@ fun Route.rocketLeagueTallyRoute(
 
             return@post call.respond(HttpStatusCode.Created, id)
         }
+        get("unranked-counts") {
+            val gameCounts = rocketLeagueTallyManagementService.getUnrankedGameCounts()
+            return@get call.respond(HttpStatusCode.OK, gameCounts.toDto())
+        }
 
         get("/todays-unranked-counts") {
             val games = rocketLeagueTallyManagementService.getUnrankedGameCountsForToday()
@@ -40,6 +44,11 @@ fun Route.rocketLeagueTallyRoute(
             val counts = rocketLeagueTallyManagementService.getUnrankedGameResultsFromToday()
 
             return@get call.respond(counts.toDtoList())
+        }
+
+        get("/todays-unranked-ratios") {
+            val ratios = rocketLeagueTallyManagementService.getUnrankedMvpRationsForToday()
+            return@get call.respond(ratios.toDtoList())
         }
 
 

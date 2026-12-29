@@ -77,4 +77,8 @@ class RocketLeagueTallyManagementService(
         val today = Instant.now(clock)
         return rocketLeagueTalliesData.getUnrankedMvpRatiosForToday(today)
     }
+
+    suspend fun getUnrankedGameCounts(): GameCounts {
+        return rocketLeagueTalliesData.getUnrankedGameCounts()
+    }
 }

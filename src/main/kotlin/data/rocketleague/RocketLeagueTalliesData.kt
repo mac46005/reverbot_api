@@ -135,6 +135,26 @@ class RocketLeagueTalliesData(
             }
         }
 
+    suspend fun getUnrankedGameCounts(): GameCounts = withContext(Dispatchers.IO) {
+        jdbcCrudOperations.dataSource.connection.use { connection ->
+            val selectStatement = """
+                SELECT
+                    COUNT(*) FILTER (WHERE is_win = TRUE) AS wins,
+                    COUNT(*) FILTER (WHERE is_win = FALSE) AS losses
+                FROM ${jdbcCrudOperations.tableName}
+                WHERE mode = 'UNRANKED'
+            """.trimIndent()
+            connection.prepareStatement(selectStatement).use { statement ->
+                statement.executeQuery().use { resultSet ->
+                    return@withContext GameCounts(
+                        resultSet.getLong("wins"),
+                        resultSet.getLong("losses")
+                    )
+                }
+            }
+        }
+    }
+
     // change outut to GameCounts
     suspend fun getUnrankedGameCountsForToday(today: Instant): GameCounts =
         withContext(Dispatchers.IO) {
@@ -185,6 +205,7 @@ class RocketLeagueTalliesData(
                     AND created_at >= ?
                     AND created_at < ?
                     AND mvp IS NOT NULL
+                    AND mvp <> ''
                 GROUP BY mvp
                 ORDER BY mvp_count DESC;
             """.trimIndent()
@@ -229,7 +250,8 @@ class RocketLeagueTalliesData(
             FROM ${jdbcCrudOperations.tableName}
             WHERE mode = 'UNRANKED'
                 AND created_at >= ?
-                AND created_at < ?;
+                AND created_at < ?
+                ORDER BY id DESC;
         """
 
             connection.prepareStatement(selectStatement).use { statement ->
