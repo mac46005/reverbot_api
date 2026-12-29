@@ -35,3 +35,39 @@ If the server starts successfully, you'll see the following output:
 2024-12-04 14:32:45.584 [main] INFO  Application - Application started in 0.303 seconds.
 2024-12-04 14:32:45.682 [main] INFO  Application - Responding at http://0.0.0.0:8080
 ```
+## API Endpoint Map
+
+```text
+reverbot_api
+│
+├── /jose-play-soon                     [Currently unused]
+│   ├── GET
+│   ├── POST
+│   ├── PUT                             [Not implemented]
+│   └── DELETE                          [Not implemented]
+│
+└── /rocket-league-tally
+    ├── POST
+    │
+    ├── /unranked-counts
+    │   └── GET
+    │
+    ├── /todays-unranked-counts
+    │   └── GET
+    │
+    ├── /todays-unranked-games
+    │   └── GET
+    │
+    ├── /todays-unranked-ratios
+    │   └── GET
+    │
+    ├── /past-month-games
+    │   └── GET
+    │
+    ├── /past-month-game-counts
+    │   └── GET
+    │
+    └── /{id}
+        ├── PUT
+        └── DELETE
+```
