@@ -146,10 +146,14 @@ class RocketLeagueTalliesData(
             """.trimIndent()
             connection.prepareStatement(selectStatement).use { statement ->
                 statement.executeQuery().use { resultSet ->
-                    return@withContext GameCounts(
-                        resultSet.getLong("wins"),
-                        resultSet.getLong("losses")
-                    )
+                    if (resultSet.next()) {
+                        return@withContext GameCounts(
+                            resultSet.getLong("wins"),
+                            resultSet.getLong("losses")
+                        )
+                    } else {
+                        return@withContext GameCounts()
+                    }
                 }
             }
         }
